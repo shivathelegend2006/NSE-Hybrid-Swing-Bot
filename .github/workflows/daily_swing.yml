@@ -1,6 +1,9 @@
 name: Daily NSE Hybrid Swing Run
 
 on:
+  schedule:
+    - cron: '30 11 * * 1-5'   # 5:00 PM IST, Mon–Fri
+    - cron: '30 14 * * 1-5'   # 8:00 PM IST backup in case yfinance lags
   workflow_dispatch:
 
 permissions:
