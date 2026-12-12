@@ -1,0 +1,31 @@
+{
+  "updated_at_ist": "2026-12-12 11:36:21 IST",
+  "market_date": "2026-12-12",
+  "nifty_regime": {
+    "close": 0.0,
+    "above_20ema": false,
+    "label": "UNKNOWN"
+  },
+  "wallet": {
+    "starting_capital": 1000.0,
+    "cash": 1000.0,
+    "holdings_value": 0.0,
+    "total_equity": 1000.0,
+    "total_net_pnl": 0.0,
+    "total_return_pct": 0.0
+  },
+  "square_off_now": null,
+  "equity_curve": [
+    {
+      "date": "Start",
+      "equity": 1000.0
+    },
+    {
+      "date": "2026-12-12",
+      "equity": 1000.0
+    }
+  ],
+  "top_candidates": [],
+  "news_guard_log": null,
+  "closed_trades": []
+}

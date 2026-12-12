@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSE Hybrid Swing Bot — Live Paper Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #1f2a3c;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+    }
+    .container { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .title { font-size: 1.25rem; font-weight: 700; }
+    .sub { font-size: 0.85rem; color: var(--muted); }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; background: #1e293b; color: var(--text);
+    }
+    .badge.BULLISH, .badge.CLEAR { background: rgba(34,197,94,0.16); color: var(--green); }
+    .badge.BEARISH, .badge.RED_FLAG { background: rgba(239,68,68,0.16); color: var(--red); }
+    .badge.NEUTRAL { background: rgba(245,158,11,0.16); color: var(--amber); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .hero-profit { font-size: 2rem; font-weight: 800; margin: 6px 0; }
+    .progress-wrap { margin: 14px 0; }
+    .progress-bar {
+      position: relative; height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--amber), var(--green)); }
+    .progress-labels {
+      display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-top: 6px;
+      flex-wrap: wrap; gap: 6px;
+    }
+    .sim-box {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    }
+    input[type="number"] {
+      background: #0b0f17; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 8px; width: 130px; font-size: 0.95rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    .table-wrap { overflow-x: auto; }
+    svg { width: 100%; height: 180px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card header">
+      <div>
+        <div class="title">NSE Hybrid Swing Bot <span class="badge">V2_LOW_CHURN_RUNNER</span></div>
+        <div class="sub" id="updated-at">Loading live dashboard data...</div>
+      </div>
+      <div>
+        <span class="badge" id="nifty-badge">NIFTY: --</span>
+      </div>
+    </div>
+
+    <div class="card grid" id="wallet-grid">
+      <div><div class="stat-label">Total Equity</div><div class="stat-val" id="w-equity">--</div></div>
+      <div><div class="stat-label">Total Net P&amp;L</div><div class="stat-val" id="w-pnl">--</div></div>
+      <div><div class="stat-label">Available Cash</div><div class="stat-val" id="w-cash">--</div></div>
+      <div><div class="stat-label">Holdings Value</div><div class="stat-val" id="w-hold">--</div></div>
+    </div>
+
+    <div class="card" id="hero-card">
+      <div class="stat-label">If I Square Off Today</div>
+      <div id="hero-body" style="margin-top:8px;">Loading...</div>
+    </div>
+
+    <div class="card">
+      <div class="stat-label" style="margin-bottom:8px;">Equity Curve vs ₹1,000 Baseline</div>
+      <svg id="eq-svg" viewBox="0 0 600 180" preserveAspectRatio="none"></svg>
+    </div>
+
+    <div class="card">
+      <div class="stat-label" style="margin-bottom:8px;">Top 3 Pure-Math Watchlist &amp; NewsGuard Log</div>
+      <div id="news-log" class="sub" style="margin-bottom:10px;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Symbol</th><th>Close</th><th>RSI(14)</th><th>20d RS vs Nifty</th><th>Max Qty (₹1k)</th></tr></thead>
+          <tbody id="cand-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stat-label" style="margin-bottom:8px;">Closed Trades Ledger</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Dates</th><th>Symbol</th><th>Qty</th><th>Entry &rarr; Exit</th><th>Gross</th><th>Charges</th><th>Net P&amp;L</th><th>Reason</th></tr></thead>
+          <tbody id="trades-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fmtInr = (n) => "₹" + Number(n).toFixed(2);
+    const cls = (n) => (Number(n) >= 0 ? "pos" : "neg");
+
+    function calcDeliveryNet(entryPrice, qty, simLtp) {
+      const slip = 0.0005;
+      const buyVal = entryPrice * qty;
+      const exitFill = simLtp * (1 - slip);
+      const sellVal = exitFill * qty;
+      const stt = Math.round(buyVal * 0.001) + Math.round(sellVal * 0.001);
+      const stamp = buyVal * 0.00015;
+      const dp = 9.0;
+      const exch = (buyVal + sellVal) * 0.0000307;
+      const sebi = (buyVal + sellVal) * 0.000001;
+      const gst = (exch + sebi + dp) * 0.18;
+      const charges = Math.round((stt + stamp + dp + exch + sebi + gst) * 100) / 100;
+      const gross = (exitFill - entryPrice) * qty;
+      const net = gross - charges;
+      return { gross, charges, net };
+    }
+
+    function renderEquityChart(points) {
+      const svg = document.getElementById("eq-svg");
+      if (!points || points.length < 2) {
+        svg.innerHTML = `<text x="20" y="90" fill="#8b9bb4" font-size="13">Waiting for closed trades to plot curve...</text>`;
+        return;
+      }
+      const W = 600, H = 180, pad = 22;
+      const vals = points.map(p => p.equity);
+      const minV = Math.min(950, ...vals), maxV = Math.max(1050, ...vals);
+      const span = Math.max(1, maxV - minV);
+      const x = (i) => pad + (i / (points.length - 1)) * (W - 2 * pad);
+      const y = (v) => (H - pad) - ((v - minV) / span) * (H - 2 * pad);
+      const baseY = y(1000);
+      const poly = points.map((p, i) => `${x(i).toFixed(1)},${y(p.equity).toFixed(1)}`).join(" ");
+      svg.innerHTML = `
+        <line x1="${pad}" y1="${baseY}" x2="${W - pad}" y2="${baseY}" stroke="#334155" stroke-dasharray="4 4" />
+        <polyline fill="none" stroke="#3b82f6" stroke-width="2.5" points="${poly}" />
+        ${points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.equity)}" r="3.5" fill="#60a5fa" />`).join("")}
+      `;
+    }
+
+    async function loadDashboard() {
+      const resp = await fetch(`dashboard_data.json?t=${Date.now()}`);
+      const d = await resp.json();
+
+      document.getElementById("updated-at").textContent = `Market Date: ${d.market_date} | Updated: ${d.updated_at_ist}`;
+      const nb = document.getElementById("nifty-badge");
+      nb.textContent = `NIFTY 50: ${d.nifty_regime.close} (${d.nifty_regime.label})`;
+      nb.className = `badge ${d.nifty_regime.label}`;
+
+      document.getElementById("w-equity").textContent = fmtInr(d.wallet.total_equity);
+      const pnlEl = document.getElementById("w-pnl");
+      pnlEl.textContent = `${fmtInr(d.wallet.total_net_pnl)} (${d.wallet.total_return_pct >= 0 ? "+" : ""}${d.wallet.total_return_pct.toFixed(2)}%)`;
+      pnlEl.className = `stat-val ${cls(d.wallet.total_net_pnl)}`;
+      document.getElementById("w-cash").textContent = fmtInr(d.wallet.cash);
+      document.getElementById("w-hold").textContent = fmtInr(d.wallet.holdings_value);
+
+      const hero = document.getElementById("hero-body");
+      const sq = d.square_off_now;
+      if (!sq) {
+        hero.innerHTML = `
+          <div class="hero-profit">100% IN CASH (Waiting for Setup)</div>
+          <div class="sub">Nifty Macro Shield: <strong>${d.nifty_regime.label}</strong>. No open position is currently held.</div>
+        `;
+      } else {
+        const minPx = sq.current_stop;
+        const maxPx = sq.stage2_trigger_price;
+        const pct = Math.max(0, Math.min(100, ((sq.ltp - minPx) / Math.max(0.01, maxPx - minPx)) * 100));
+        hero.innerHTML = `
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div><strong>${sq.symbol}</strong> &bull; ${sq.qty} shares @ ₹${sq.entry_price.toFixed(2)} (Held ${sq.days_held}d)</div>
+            <div>LTP: <strong>₹${sq.ltp.toFixed(2)}</strong></div>
+          </div>
+          <div class="hero-profit ${cls(sq.net_profit_if_squared_off)}">
+            ${fmtInr(sq.net_profit_if_squared_off)} (${sq.net_return_pct_if_squared_off >= 0 ? "+" : ""}${sq.net_return_pct_if_squared_off.toFixed(2)}%)
+          </div>
+          <div class="grid" style="margin-top:8px;">
+            <div><div class="stat-label">Gross P&amp;L</div><div>${fmtInr(sq.gross_pnl)}</div></div>
+            <div><div class="stat-label">Delivery Charges + DP</div><div>${fmtInr(sq.est_delivery_charges)}</div></div>
+            <div><div class="stat-label">Breakeven Sell</div><div>₹${sq.breakeven_sell_price.toFixed(2)}</div></div>
+            <div><div class="stat-label">Active Stop (Stage ${sq.stage})</div><div>₹${sq.current_stop.toFixed(2)}</div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct.toFixed(1)}%"></div></div>
+            <div class="progress-labels">
+              <span>Stop ₹${sq.current_stop.toFixed(2)}</span>
+              <span>Entry ₹${sq.entry_price.toFixed(2)}</span>
+              <span>LTP ₹${sq.ltp.toFixed(2)}</span>
+              <span>Stage 1 (+10%) ₹${sq.stage1_trigger_price.toFixed(2)}</span>
+              <span>Stage 2 (+20%) ₹${sq.stage2_trigger_price.toFixed(2)}</span>
+            </div>
+          </div>
+          <div class="sim-box">
+            <label for="sim-px" class="sub">Simulate Exit Price (₹):</label>
+            <input type="number" id="sim-px" step="0.05" value="${sq.ltp.toFixed(2)}" />
+            <span id="sim-out" class="sub"></span>
+          </div>
+        `;
+        const simInput = document.getElementById("sim-px");
+        const simOut = document.getElementById("sim-out");
+        const updateSim = () => {
+          const val = parseFloat(simInput.value);
+          if (!val || val <= 0) { simOut.textContent = ""; return; }
+          const r = calcDeliveryNet(sq.entry_price, sq.qty, val);
+          simOut.innerHTML = `Gross: <strong>${fmtInr(r.gross)}</strong> &bull; Fees: <strong>${fmtInr(r.charges)}</strong> &bull; Net Pocket: <strong class="${cls(r.net)}">${fmtInr(r.net)}</strong>`;
+        };
+        simInput.addEventListener("input", updateSim);
+        updateSim();
+      }
+
+      renderEquityChart(d.equity_curve);
+
+      const ng = d.news_guard_log;
+      document.getElementById("news-log").innerHTML = ng
+        ? `Last NewsGuard Check: <strong>${ng.symbol}</strong> <span class="badge ${ng.status}">${ng.status}</span> — ${ng.reason}`
+        : "No NewsGuard check recorded yet.";
+
+      document.getElementById("cand-tbody").innerHTML = (d.top_candidates || []).map(c => `
+        <tr>
+          <td><strong>${c.symbol}</strong></td>
+          <td>₹${Number(c.close).toFixed(2)}</td>
+          <td>${Number(c.rsi_14).toFixed(1)}</td>
+          <td>${Number(c.rel_strength_20d_vs_nifty_pct) >= 0 ? "+" : ""}${Number(c.rel_strength_20d_vs_nifty_pct).toFixed(2)}%</td>
+          <td>${c.max_qty_1000}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" class="sub">No candidates matched V2 filter today.</td></tr>`;
+
+      document.getElementById("trades-tbody").innerHTML = (d.closed_trades || []).map(t => `
+        <tr>
+          <td>${t.entry_date} &rarr; ${t.exit_date}</td>
+          <td><strong>${t.symbol}</strong></td>
+          <td>${t.qty}</td>
+          <td>${t.entry_price.toFixed(2)} &rarr; ${t.exit_price.toFixed(2)}</td>
+          <td>${fmtInr(t.gross_pnl)}</td>
+          <td>${fmtInr(t.charges)}</td>
+          <td class="${cls(t.net_pnl)}"><strong>${fmtInr(t.net_pnl)}</strong></td>
+          <td>${t.exit_reason}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="8" class="sub">No closed trades yet.</td></tr>`;
+    }
+
+    loadDashboard().catch(err => {
+      document.getElementById("updated-at").textContent = "Failed to load dashboard_data.json: " + err;
+    });
+  </script>
+</body>
+</html>
