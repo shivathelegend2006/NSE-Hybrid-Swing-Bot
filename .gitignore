@@ -20,3 +20,6 @@ hybrid_swing/hybrid_api_cache.json
 hybrid_swing/hybrid_2026_report.json
 hybrid_swing/cache_daily_2yr/
 archive/
+!hybrid_swing/hybrid_state.json
+!hybrid_swing/hybrid_ledger.db
+!docs/dashboard_data.json
