@@ -12,79 +12,53 @@
     "max_hold_days": 40,
     "highest_high": 151.25559,
     "stage": 0,
-    "days_held": 0,
+    "days_held": 1,
     "last_ai_check_day": 0
   },
-  "last_checked_date": "2026-12-10",
+  "last_checked_date": "2026-12-15",
   "cooldown_remaining": 0,
   "nifty_regime": {
-    "as_of_date": "2026-12-10",
-    "nifty_close": 25719.45,
-    "nifty_ret_5d_pct": 0.28,
-    "nifty_ret_20d_pct": 1.84,
+    "as_of_date": "2026-12-15",
+    "nifty_close": 25936.75,
+    "nifty_ret_5d_pct": 0.01,
+    "nifty_ret_20d_pct": 2.55,
     "nifty_above_20ema": true,
     "nifty_above_50ema": true,
     "regime_label": "BULLISH"
   },
   "top_candidates": [
     {
-      "symbol": "PNB.NS",
-      "close": 151.18,
+      "symbol": "MAHABANK.NS",
+      "close": 103.66,
+      "max_qty_1000": 9,
+      "ret_1d_pct": -0.31,
+      "ret_5d_pct": 3.54,
+      "ret_20d_pct": 12.67,
+      "rel_strength_20d_vs_nifty_pct": 10.12,
+      "rsi_14": 63.83,
+      "dist_from_20ema_pct": 4.45,
+      "above_20ema": true,
+      "above_50ema": true,
+      "atr_14_pct": 3.44,
+      "vol_vs_20d_avg": 0.54,
+      "dist_from_20d_high_pct": -3.63
+    },
+    {
+      "symbol": "IOC.NS",
+      "close": 146.34,
       "max_qty_1000": 6,
-      "ret_1d_pct": -1.52,
-      "ret_5d_pct": 3.76,
-      "ret_20d_pct": 9.17,
-      "rel_strength_20d_vs_nifty_pct": 7.33,
-      "rsi_14": 62.63,
-      "dist_from_20ema_pct": 3.32,
+      "ret_1d_pct": 0.25,
+      "ret_5d_pct": -0.92,
+      "ret_20d_pct": 1.6,
+      "rel_strength_20d_vs_nifty_pct": -0.95,
+      "rsi_14": 55.7,
+      "dist_from_20ema_pct": 1.08,
       "above_20ema": true,
       "above_50ema": true,
-      "atr_14_pct": 2.87,
-      "vol_vs_20d_avg": 0.73,
-      "dist_from_20d_high_pct": -3.39
-    },
-    {
-      "symbol": "CANBK.NS",
-      "close": 135.8,
-      "max_qty_1000": 7,
-      "ret_1d_pct": -0.15,
-      "ret_5d_pct": 5.78,
-      "ret_20d_pct": 2.65,
-      "rel_strength_20d_vs_nifty_pct": 0.81,
-      "rsi_14": 60.1,
-      "dist_from_20ema_pct": 3.08,
-      "above_20ema": true,
-      "above_50ema": true,
-      "atr_14_pct": 2.75,
-      "vol_vs_20d_avg": 1.02,
-      "dist_from_20d_high_pct": -3.21
-    },
-    {
-      "symbol": "NHPC.NS",
-      "close": 78.0,
-      "max_qty_1000": 12,
-      "ret_1d_pct": -0.36,
-      "ret_5d_pct": -0.95,
-      "ret_20d_pct": 0.13,
-      "rel_strength_20d_vs_nifty_pct": -1.71,
-      "rsi_14": 52.75,
-      "dist_from_20ema_pct": 0.45,
-      "above_20ema": true,
-      "above_50ema": true,
-      "atr_14_pct": 2.3,
-      "vol_vs_20d_avg": 0.56,
-      "dist_from_20d_high_pct": -2.92
+      "atr_14_pct": 2.19,
+      "vol_vs_20d_avg": 0.71,
+      "dist_from_20d_high_pct": -3.62
     }
   ],
-  "news_guard_log": {
-    "symbol": "PNB.NS",
-    "status": "CLEAR",
-    "reason": "All headlines represent routine market commentary, quarterly results, or analyst forecasts, with no instances of severe company-specific negative catalysts.",
-    "headlines": [
-      "PNB, SBI Share Prices Under Pressure as PSU Bank Stocks Extend Losses Ahead of RBI Monetary Policy Decision - Kotak Neo",
-      "PNB shares jump up to 5% as Q1 net profit surges over three-fold, brokerages see up to 28% upside - Moneycontrol.com",
-      "PNB Forecast \u2014 Price Target \u2014 Prediction for 2027 - TradingView"
-    ],
-    "checked_at": "2026-12-10"
-  }
+  "news_guard_log": null
 }

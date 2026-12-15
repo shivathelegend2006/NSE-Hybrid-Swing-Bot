@@ -1,38 +1,38 @@
 {
-  "updated_at_ist": "2026-12-12 12:27:55 IST",
-  "market_date": "2026-12-10",
+  "updated_at_ist": "2026-12-15 14:20:42 IST",
+  "market_date": "2026-12-15",
   "nifty_regime": {
-    "close": 25719.45,
+    "close": 25936.75,
     "above_20ema": true,
     "label": "BULLISH"
   },
   "wallet": {
     "starting_capital": 1000.0,
     "cash": 92.47,
-    "holdings_value": 907.08,
-    "total_equity": 999.55,
-    "total_net_pnl": -0.45,
-    "total_return_pct": -0.04
+    "holdings_value": 870.54,
+    "total_equity": 963.01,
+    "total_net_pnl": -36.99,
+    "total_return_pct": -3.7
   },
   "square_off_now": {
     "symbol": "PNB.NS",
     "qty": 6,
     "entry_price": 151.26,
     "entry_date": "2026-12-10",
-    "days_held": 0,
-    "ltp": 151.18,
+    "days_held": 1,
+    "ltp": 145.09,
     "highest_high": 151.26,
     "current_stop": 139.84,
     "stage": 0,
     "stage1_trigger_price": 166.38,
     "stage2_trigger_price": 181.51,
     "invested_cost": 907.53,
-    "gross_value_now": 906.63,
-    "gross_pnl": -0.91,
-    "est_exit_slippage": 0.45,
+    "gross_value_now": 870.1,
+    "gross_pnl": -37.43,
+    "est_exit_slippage": 0.44,
     "est_delivery_charges": 12.82,
-    "net_profit_if_squared_off": -13.73,
-    "net_return_pct_if_squared_off": -1.51,
+    "net_profit_if_squared_off": -50.25,
+    "net_return_pct_if_squared_off": -5.54,
     "breakeven_sell_price": 153.47
   },
   "equity_curve": [
@@ -41,70 +41,44 @@
       "equity": 1000.0
     },
     {
-      "date": "2026-12-10",
-      "equity": 999.55
+      "date": "2026-12-15",
+      "equity": 963.01
     }
   ],
   "top_candidates": [
     {
-      "symbol": "PNB.NS",
-      "close": 151.18,
+      "symbol": "MAHABANK.NS",
+      "close": 103.66,
+      "max_qty_1000": 9,
+      "ret_1d_pct": -0.31,
+      "ret_5d_pct": 3.54,
+      "ret_20d_pct": 12.67,
+      "rel_strength_20d_vs_nifty_pct": 10.12,
+      "rsi_14": 63.83,
+      "dist_from_20ema_pct": 4.45,
+      "above_20ema": true,
+      "above_50ema": true,
+      "atr_14_pct": 3.44,
+      "vol_vs_20d_avg": 0.54,
+      "dist_from_20d_high_pct": -3.63
+    },
+    {
+      "symbol": "IOC.NS",
+      "close": 146.34,
       "max_qty_1000": 6,
-      "ret_1d_pct": -1.52,
-      "ret_5d_pct": 3.76,
-      "ret_20d_pct": 9.17,
-      "rel_strength_20d_vs_nifty_pct": 7.33,
-      "rsi_14": 62.63,
-      "dist_from_20ema_pct": 3.32,
+      "ret_1d_pct": 0.25,
+      "ret_5d_pct": -0.92,
+      "ret_20d_pct": 1.6,
+      "rel_strength_20d_vs_nifty_pct": -0.95,
+      "rsi_14": 55.7,
+      "dist_from_20ema_pct": 1.08,
       "above_20ema": true,
       "above_50ema": true,
-      "atr_14_pct": 2.87,
-      "vol_vs_20d_avg": 0.73,
-      "dist_from_20d_high_pct": -3.39
-    },
-    {
-      "symbol": "CANBK.NS",
-      "close": 135.8,
-      "max_qty_1000": 7,
-      "ret_1d_pct": -0.15,
-      "ret_5d_pct": 5.78,
-      "ret_20d_pct": 2.65,
-      "rel_strength_20d_vs_nifty_pct": 0.81,
-      "rsi_14": 60.1,
-      "dist_from_20ema_pct": 3.08,
-      "above_20ema": true,
-      "above_50ema": true,
-      "atr_14_pct": 2.75,
-      "vol_vs_20d_avg": 1.02,
-      "dist_from_20d_high_pct": -3.21
-    },
-    {
-      "symbol": "NHPC.NS",
-      "close": 78.0,
-      "max_qty_1000": 12,
-      "ret_1d_pct": -0.36,
-      "ret_5d_pct": -0.95,
-      "ret_20d_pct": 0.13,
-      "rel_strength_20d_vs_nifty_pct": -1.71,
-      "rsi_14": 52.75,
-      "dist_from_20ema_pct": 0.45,
-      "above_20ema": true,
-      "above_50ema": true,
-      "atr_14_pct": 2.3,
-      "vol_vs_20d_avg": 0.56,
-      "dist_from_20d_high_pct": -2.92
+      "atr_14_pct": 2.19,
+      "vol_vs_20d_avg": 0.71,
+      "dist_from_20d_high_pct": -3.62
     }
   ],
-  "news_guard_log": {
-    "symbol": "PNB.NS",
-    "status": "CLEAR",
-    "reason": "All headlines represent routine market commentary, quarterly results, or analyst forecasts, with no instances of severe company-specific negative catalysts.",
-    "headlines": [
-      "PNB, SBI Share Prices Under Pressure as PSU Bank Stocks Extend Losses Ahead of RBI Monetary Policy Decision - Kotak Neo",
-      "PNB shares jump up to 5% as Q1 net profit surges over three-fold, brokerages see up to 28% upside - Moneycontrol.com",
-      "PNB Forecast \u2014 Price Target \u2014 Prediction for 2027 - TradingView"
-    ],
-    "checked_at": "2026-12-10"
-  },
+  "news_guard_log": null,
   "closed_trades": []
 }
