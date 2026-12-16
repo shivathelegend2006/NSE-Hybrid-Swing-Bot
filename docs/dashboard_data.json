@@ -1,38 +1,38 @@
 {
-  "updated_at_ist": "2026-12-15 17:08:07 IST",
-  "market_date": "2026-12-15",
+  "updated_at_ist": "2026-12-16 10:38:15 IST",
+  "market_date": "2026-12-16",
   "nifty_regime": {
-    "close": 25900.6,
+    "close": 25817.0,
     "above_20ema": true,
     "label": "BULLISH"
   },
   "wallet": {
     "starting_capital": 1000.0,
     "cash": 92.47,
-    "holdings_value": 870.9,
-    "total_equity": 963.37,
-    "total_net_pnl": -36.63,
-    "total_return_pct": -3.66
+    "holdings_value": 861.18,
+    "total_equity": 953.65,
+    "total_net_pnl": -46.35,
+    "total_return_pct": -4.63
   },
   "square_off_now": {
     "symbol": "PNB.NS",
     "qty": 6,
     "entry_price": 151.26,
     "entry_date": "2026-12-10",
-    "days_held": 1,
-    "ltp": 145.15,
+    "days_held": 2,
+    "ltp": 143.53,
     "highest_high": 151.26,
     "current_stop": 139.84,
     "stage": 0,
     "stage1_trigger_price": 166.38,
     "stage2_trigger_price": 181.51,
     "invested_cost": 907.53,
-    "gross_value_now": 870.46,
-    "gross_pnl": -37.07,
-    "est_exit_slippage": 0.44,
+    "gross_value_now": 860.75,
+    "gross_pnl": -46.78,
+    "est_exit_slippage": 0.43,
     "est_delivery_charges": 12.82,
-    "net_profit_if_squared_off": -49.89,
-    "net_return_pct_if_squared_off": -5.5,
+    "net_profit_if_squared_off": -59.6,
+    "net_return_pct_if_squared_off": -6.57,
     "breakeven_sell_price": 153.47
   },
   "equity_curve": [
@@ -41,42 +41,26 @@
       "equity": 1000.0
     },
     {
-      "date": "2026-12-15",
-      "equity": 963.37
+      "date": "2026-12-16",
+      "equity": 953.65
     }
   ],
   "top_candidates": [
     {
-      "symbol": "MAHABANK.NS",
-      "close": 104.26,
-      "max_qty_1000": 9,
-      "ret_1d_pct": 0.27,
-      "ret_5d_pct": 4.14,
-      "ret_20d_pct": 13.33,
-      "rel_strength_20d_vs_nifty_pct": 10.92,
-      "rsi_14": 65.05,
-      "dist_from_20ema_pct": 4.99,
-      "above_20ema": true,
-      "above_50ema": true,
-      "atr_14_pct": 3.42,
-      "vol_vs_20d_avg": 0.76,
-      "dist_from_20d_high_pct": -3.07
-    },
-    {
       "symbol": "IOC.NS",
-      "close": 146.05,
+      "close": 145.05,
       "max_qty_1000": 6,
-      "ret_1d_pct": 0.05,
-      "ret_5d_pct": -1.12,
-      "ret_20d_pct": 1.4,
-      "rel_strength_20d_vs_nifty_pct": -1.01,
-      "rsi_14": 55.15,
-      "dist_from_20ema_pct": 0.9,
+      "ret_1d_pct": -0.68,
+      "ret_5d_pct": -2.49,
+      "ret_20d_pct": -0.35,
+      "rel_strength_20d_vs_nifty_pct": -2.43,
+      "rsi_14": 52.72,
+      "dist_from_20ema_pct": 0.19,
       "above_20ema": true,
       "above_50ema": true,
-      "atr_14_pct": 2.19,
-      "vol_vs_20d_avg": 1.03,
-      "dist_from_20d_high_pct": -3.81
+      "atr_14_pct": 2.15,
+      "vol_vs_20d_avg": 0.32,
+      "dist_from_20d_high_pct": -4.47
     }
   ],
   "news_guard_log": null,
