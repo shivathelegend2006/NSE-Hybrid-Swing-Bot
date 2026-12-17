@@ -12,16 +12,16 @@
     "max_hold_days": 40,
     "highest_high": 151.25559,
     "stage": 0,
-    "days_held": 4,
+    "days_held": 5,
     "last_ai_check_day": 0
   },
-  "last_checked_date": "2026-12-17",
+  "last_checked_date": "2026-12-16",
   "cooldown_remaining": 0,
   "nifty_regime": {
-    "as_of_date": "2026-12-17",
-    "nifty_close": 25660.25,
-    "nifty_ret_5d_pct": -0.23,
-    "nifty_ret_20d_pct": 1.71,
+    "as_of_date": "2026-12-16",
+    "nifty_close": 25666.7,
+    "nifty_ret_5d_pct": -1.14,
+    "nifty_ret_20d_pct": 1.1,
     "nifty_above_20ema": true,
     "nifty_above_50ema": true,
     "regime_label": "BULLISH"
