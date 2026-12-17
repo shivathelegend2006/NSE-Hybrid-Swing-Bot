@@ -12,53 +12,20 @@
     "max_hold_days": 40,
     "highest_high": 151.25559,
     "stage": 0,
-    "days_held": 3,
+    "days_held": 4,
     "last_ai_check_day": 0
   },
-  "last_checked_date": "2026-12-15",
+  "last_checked_date": "2026-12-17",
   "cooldown_remaining": 0,
   "nifty_regime": {
-    "as_of_date": "2026-12-15",
-    "nifty_close": 25900.6,
-    "nifty_ret_5d_pct": -0.13,
-    "nifty_ret_20d_pct": 2.41,
+    "as_of_date": "2026-12-17",
+    "nifty_close": 25660.25,
+    "nifty_ret_5d_pct": -0.23,
+    "nifty_ret_20d_pct": 1.71,
     "nifty_above_20ema": true,
     "nifty_above_50ema": true,
     "regime_label": "BULLISH"
   },
-  "top_candidates": [
-    {
-      "symbol": "MAHABANK.NS",
-      "close": 104.26,
-      "max_qty_1000": 9,
-      "ret_1d_pct": 0.27,
-      "ret_5d_pct": 4.14,
-      "ret_20d_pct": 13.33,
-      "rel_strength_20d_vs_nifty_pct": 10.92,
-      "rsi_14": 65.06,
-      "dist_from_20ema_pct": 4.99,
-      "above_20ema": true,
-      "above_50ema": true,
-      "atr_14_pct": 3.42,
-      "vol_vs_20d_avg": 0.75,
-      "dist_from_20d_high_pct": -3.07
-    },
-    {
-      "symbol": "IOC.NS",
-      "close": 146.05,
-      "max_qty_1000": 6,
-      "ret_1d_pct": 0.05,
-      "ret_5d_pct": -1.12,
-      "ret_20d_pct": 1.4,
-      "rel_strength_20d_vs_nifty_pct": -1.01,
-      "rsi_14": 55.15,
-      "dist_from_20ema_pct": 0.9,
-      "above_20ema": true,
-      "above_50ema": true,
-      "atr_14_pct": 2.19,
-      "vol_vs_20d_avg": 0.96,
-      "dist_from_20d_high_pct": -3.81
-    }
-  ],
+  "top_candidates": [],
   "news_guard_log": null
 }
