@@ -1,8 +1,8 @@
 {
-  "updated_at_ist": "2026-12-24 01:37:35 IST",
-  "market_date": "2026-12-21",
+  "updated_at_ist": "2026-12-24 23:22:46 IST",
+  "market_date": "2026-12-24",
   "nifty_regime": {
-    "close": 25562.55,
+    "close": 25280.4,
     "above_20ema": false,
     "label": "NEUTRAL"
   },
@@ -25,7 +25,7 @@
       "equity": 918.27
     },
     {
-      "date": "2026-12-21",
+      "date": "2026-12-24",
       "equity": 918.27
     }
   ],
