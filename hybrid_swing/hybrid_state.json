@@ -1,13 +1,13 @@
 {
   "available_cash": 918.27,
   "active_position": null,
-  "last_checked_date": "2026-12-30",
+  "last_checked_date": "2026-12-31",
   "cooldown_remaining": 0,
   "nifty_regime": {
-    "as_of_date": "2026-12-30",
-    "nifty_close": 25078.65,
-    "nifty_ret_5d_pct": -1.52,
-    "nifty_ret_20d_pct": -3.15,
+    "as_of_date": "2026-12-31",
+    "nifty_close": 25309.9,
+    "nifty_ret_5d_pct": -0.85,
+    "nifty_ret_20d_pct": -1.4,
     "nifty_above_20ema": false,
     "nifty_above_50ema": true,
     "regime_label": "NEUTRAL"
